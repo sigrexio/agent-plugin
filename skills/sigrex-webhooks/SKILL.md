@@ -3,7 +3,7 @@ name: sigrex-webhooks
 description: Create, secure, test and send to Sigrex Bot Webhooks and Data Webhooks, and build valid signal payloads (symbol, side, size, dilution, forceSize, flag TEST/DEBUG/REVERSE, key, callback). Use when generating a TradingView or script payload, sending or testing a trading signal, choosing between a bot hook and a data hook, protecting a hook with a key, handling execution callbacks, or managing webhook status, sharing and deletion.
 metadata:
   author: sigrex
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Sigrex Webhooks
@@ -12,12 +12,12 @@ Sigrex has two webhook types. Pick by what should happen to the request.
 
 | | **Bot Webhook** | **Data Webhook** |
 | --- | --- | --- |
-| Purpose | Deliver a trading signal to Signal Bots | Deliver arbitrary JSON to Reactions |
+| Purpose | Deliver a trading signal to Signal Bots | Deliver arbitrary JSON to Reactions and Agents |
 | URL | `https://hook.sigrex.io/bot/<hash>` | `https://hook.sigrex.io/data/<hash>` |
 | Email | `<hash>@sigrex.io` also accepts signals | No |
 | Body | The signal payload below | Any JSON object (no schema enforced) |
 | Key protection | `"key": "<secret>"` **inside the JSON body** | `X-Key: <secret>` **HTTP header** |
-| Consumers | Every Signal Bot attached to it | Every Code/LLM Reaction attached to it |
+| Consumers | Every Signal Bot attached to it | Every Code/LLM Reaction attached to it, and every Agent it was added to (`sigrex-agents`) |
 | Trades? | Yes, through its bots | Never by itself |
 | Delete blocked (`409`) while | Bots or strategies use it | Reactions use it |
 

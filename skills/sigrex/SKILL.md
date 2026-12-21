@@ -1,18 +1,18 @@
 ---
 name: sigrex
-description: Hub for operating a Sigrex account through the sigrex MCP tools - connecting the MCP server, safety rules for anything that can trade, efficient tool use, common MCP workflows, and which detailed sigrex-* skill to load for each task. Use when the user mentions Sigrex, or wants to create, inspect or debug code strategies, AI (LLM) trading sessions, reactions, webhooks, trading signals or signal bots on crypto exchanges, DEXs or prediction markets such as Hyperliquid or Polymarket.
+description: Hub for operating a Sigrex account through the sigrex MCP tools - connecting the MCP server, safety rules for anything that can trade, efficient tool use, common MCP workflows, and which detailed sigrex-* skill to load for each task. Use when the user mentions Sigrex, or wants to create, inspect or debug code strategies, AI (LLM) trading sessions, trading agents and their mandates, reactions, webhooks, trading signals or signal bots on crypto exchanges, DEXs or prediction markets such as Hyperliquid or Polymarket.
 license: MIT
 compatibility: Requires the sigrex MCP server (https://mcp.sigrex.io) and a Sigrex account. The user signs in through OAuth in the browser; some agents need the account connected once before the tools appear.
 metadata:
   author: sigrexio
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # Sigrex
 
 Sigrex is a trading automation platform. The `sigrex` MCP server gives you
 full read and write access to the signed-in user's account: strategies,
-AI sessions, reactions, webhooks, signal bots, logs and live prices. Use
+AI sessions, agents, reactions, webhooks, signal bots, logs and live prices. Use
 the tools from the `sigrex` MCP server; the exact tool name prefix depends
 on the agent you are running in.
 
@@ -64,6 +64,8 @@ Code Strategy (runs on its own) ----------------------^       |
 LLM Session (cron schedule) --------------------------^       v
 TradingView / manual / API ----------------------> Bot Webhook -> Signal Bot
                                                          CEX | DEX | Prediction
+
+Agent (AI, trades on its own within a mandate) ---------------> exchange
 ```
 
 | Component | Use it for |
@@ -74,6 +76,7 @@ TradingView / manual / API ----------------------> Bot Webhook -> Signal Bot
 | **LLM Session** | An AI agent that runs on a cron interval with live data in its prompt, and can send signals. |
 | **Code Reaction** | Deterministic JavaScript that runs when a Data Webhook receives data. |
 | **LLM Reaction** | An AI agent that interprets Data Webhook events. |
+| **Agent** (beta) | An AI trader set up by chat. It trades directly on an exchange connection, on paper or live, within a mandate that Sigrex enforces on every order. |
 | **Signal Bot** | Executes signals: CEX (Binance, Bitget, Kraken, Gate.io, MEXC, Hyperliquid, Aster, Lighter, Alpaca), DEX (Uniswap on Polygon / Arbitrum), Prediction (Polymarket, Outcome.xyz, Kalshi; beta). |
 
 A strategy only trades if **send signal** is enabled, it points to a Bot
@@ -93,6 +96,7 @@ symbol matches the signal symbol. The full execution checklist is in
 | Polymarket / Outcome.xyz / Kalshi prediction bots | `sigrex-prediction-bots` |
 | Code Strategies and Code Reactions (JavaScript) | `sigrex-code-strategies` |
 | LLM providers, LLM Sessions, prompts, AI tools | `sigrex-llm-trading` |
+| Agents: mandate, approvals, start and stop, results | `sigrex-agents` |
 | Data Webhook pipelines with Reactions | `sigrex-reactions` |
 | REST API signing and the full endpoint reference | `sigrex-api-mcp` |
 | Friends, sharing webhooks, public strategies | `sigrex-social` |
@@ -103,7 +107,9 @@ symbol matches the signal symbol. The full execution checklist is in
 1. **Classify the request first:** analysis only, a test signal, or live
    execution. Say which one you are doing.
 2. **Confirm before any action that changes money or data.** Ask for explicit
-   approval before you: activate a strategy, session, reaction or bot; send a
+   approval before you: activate a strategy, session, reaction or bot; start an
+   agent, approve its orders, accept its changes or code, or give its mandate
+   more freedom; send a
    signal (`send_bot_hook_order_message`); change bot amounts or sizing;
    delete anything; share a webhook or make a strategy public; or reset
    stored state. Show exactly what will change first.
@@ -182,6 +188,16 @@ symbol matches the signal symbol. The full execution checklist is in
 4. Preview it with `resolve_llm_session_prompt_template`, create it inactive,
    and activate after approval.
 
+### Set up an agent that trades on its own
+1. Load `sigrex-agents` for the mandate, the approvals and the safety rules.
+2. Create it with `post_agents`, then send the user's rules in their own words
+   with `post_agents_id_messages`. Poll `get_agents_id_run` for the reply and
+   pass its questions to the user.
+3. Read the mandate with `get_agents_id` and show it, with every limit that is
+   off. Keep it on `paper` first.
+4. After approval, start it with `post_agents_id_start` and the
+   `mandateVersion` you showed.
+
 ### Debug a strategy that is not trading
 1. Fetch the strategy by id: check `status`, `sendSignal`, `lastTrigger`,
    `lastRunAt` and its storage.
@@ -198,8 +214,9 @@ Prefer `flag: ["TEST"]` first. For a live signal, restate symbol, side, size
 and target webhook and wait for approval.
 
 ### Pause everything quickly
-Use the `*_status` tools to set bots and strategies to `INACTIVE`. Pausing
-a strategy does not close an open position on the exchange; say so and ask
+Use the `*_status` tools to set bots and strategies to `INACTIVE`, and
+`post_agents_id_stop` for every running agent. Neither closes an open
+position on the exchange; say so and ask
 whether to send an EXIT as well.
 
 ## Reporting back

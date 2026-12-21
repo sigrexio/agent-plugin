@@ -123,7 +123,7 @@ signal symbols.
 | `amount_from_signal: false` + signal `forceSize: true` | `size: 50` | Signal size overrides the fixed amount |
 | `amount_from_signal: true` | `size: 50` on an open | 50 in quote currency |
 | `amount_from_signal: true` | `size: 0.002` on a close | 0.002 in base currency |
-| `amount_from_signal: true` | omitted | Falls back to the bot's configured `amount` (set one as a fallback even in signal mode) |
+| `amount_from_signal: true` | omitted | The signal is skipped for this bot (no order); always send `size` in signal mode |
 
 Amounts must be at or above the exchange's minimum notional for the pair, or
 the exchange rejects the order. Sigrex documents no leverage or margin-mode

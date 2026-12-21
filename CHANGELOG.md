@@ -121,4 +121,20 @@
   `sigrex-api-mcp` API surface follow these changes; the API surface also
   lists the exchange `type` / `service` filters and the Kalshi fields of the
   prediction API key endpoints.
+- `sigrex-cex-bots` fix: in amount-from-signal mode a signal without `size`
+  is skipped by the bot; it doesn't fall back to the bot's `amount`.
+- No changes to the MCP server configuration.
+
+## 1.4.0 - 2026-12-21
+
+- Skills: new `sigrex-agents` for Agents (beta), the AI traders that work on
+  their own within a mandate. It covers setting one up by chat, the mandate
+  field by field, paper and live, starting and stopping, following a run,
+  approving orders and changes, code strategies, wake-ups, results, and what
+  always needs the user's approval.
+- `sigrex`, `sigrex-overview`, `sigrex-strategy-flows` (new Flow 11 and the
+  kill switch), `sigrex-llm-trading`, `sigrex-reactions`, `sigrex-webhooks`
+  and `sigrex-integrations` say when to use an agent and how it fits in.
+- `sigrex-api-mcp`: the 48 agent routes, folders included, `client.agents` of the TypeScript
+  client (4.2.0 or newer), and how to sign a POST without a body.
 - No changes to the MCP server configuration.
