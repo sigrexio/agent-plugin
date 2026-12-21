@@ -3,7 +3,7 @@
 
 The official [Sigrex](https://sigrex.io) plugin for AI agents. Build, run and
 manage your trading automation in plain language: code and AI strategies,
-trading bots, webhooks and signals across crypto exchanges, DEXs and
+agents, trading bots, webhooks and signals across crypto exchanges, DEXs and
 prediction markets.
 
 This is a portable [Agent Plugins v1](https://agent-plugins.org/specification)
@@ -22,6 +22,7 @@ package, so it works in any agent that supports the format. It contains:
     and prediction markets.
   - `sigrex-code-strategies`, `sigrex-llm-trading`, `sigrex-reactions`:
     JavaScript strategies, AI sessions and event-driven reactions.
+  - `sigrex-agents`: AI agents that trade on their own within a mandate.
   - `sigrex-api-mcp`, `sigrex-social`, `sigrex-integrations`: the REST API
     and MCP tools, sharing, and signal sources such as TradingView.
 - **`openclaw.plugin.json`** and **`package.json`**: the same server and skills
@@ -142,14 +143,18 @@ folder if it supports Agent Skills.
   tell me why."
 - "Build an AI session that checks BTC every 15 minutes and journals its
   reasoning."
+- "Set up an agent that paper trades BTC and ETH with at most €500 at risk and
+  asks me above €200."
+- "What is my agent waiting for? Show me the order and its reason."
 - "Pause all my bots in the hyperliquid folder."
 - "What's the current price of SOL on Binance?"
 
 ## Security
 
 - **The connection has full access to your Sigrex account.** The agent can
-  create, modify and delete resources, start strategies and send live trading
-  signals. Only enable this plugin in agents and profiles you trust.
+  create, modify and delete resources, start strategies and agents, approve
+  an agent's orders and send live trading signals. Only enable this plugin in
+  agents and profiles you trust.
 - The bundled skill tells the agent to create things inactive, to use `TEST`
   signals first, to redact credentials, and to ask before any action that
   activates, trades, shares or deletes. Still review what it proposes.
