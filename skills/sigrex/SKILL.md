@@ -1,6 +1,6 @@
 ---
 name: sigrex
-description: Hub for operating a Sigrex account through the sigrex MCP tools - connecting the MCP server, safety rules for anything that can trade, efficient tool use, common MCP workflows, and which detailed sigrex-* skill to load for each task. Use when the user mentions Sigrex, or wants to create, inspect or debug code strategies, AI (LLM) trading sessions, trading agents and their mandates, reactions, webhooks, trading signals or signal bots on crypto exchanges, DEXs or prediction markets such as Hyperliquid or Polymarket.
+description: Hub for operating a Sigrex account through the sigrex MCP tools - connecting the MCP server, safety rules for anything that can trade, efficient tool use, common MCP workflows, and which detailed sigrex-* skill to load for each task. Use when the user mentions Sigrex, or wants to create, inspect or debug something in their Sigrex account, such as Sigrex code strategies, LLM Sessions, Sigrex Agents and their mandates, reactions, webhooks, trading signals or Signal Bots.
 license: MIT
 compatibility: Requires the sigrex MCP server (https://mcp.sigrex.io) and a Sigrex account. The user signs in through OAuth in the browser; some agents need the account connected once before the tools appear.
 metadata:
