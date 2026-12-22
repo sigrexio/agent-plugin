@@ -1,6 +1,6 @@
 ---
 name: sigrex-webhooks
-description: Create, secure, test and send to Sigrex Bot Webhooks and Data Webhooks, and build valid signal payloads (symbol, side, size, dilution, forceSize, flag TEST/DEBUG/REVERSE, key, callback). Use when generating a TradingView or script payload, sending or testing a trading signal, choosing between a bot hook and a data hook, protecting a hook with a key, handling execution callbacks, or managing webhook status, sharing and deletion.
+description: Create, secure, test and send to Sigrex Bot Webhooks and Data Webhooks, and build valid signal payloads (symbol, side, size, dilution, forceSize, flag TEST/DEBUG/REVERSE, key, callback). Use when generating a TradingView or script payload for a Sigrex webhook, sending or testing a Sigrex trading signal, choosing between a Sigrex Bot Webhook and Data Webhook, protecting a Sigrex webhook with a key, handling its execution callbacks, or managing its status, sharing and deletion.
 metadata:
   author: sigrex
   version: "2.1"
