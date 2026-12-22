@@ -138,3 +138,22 @@
 - `sigrex-api-mcp`: the 48 agent routes, folders included, `client.agents` of the TypeScript
   client (4.2.0 or newer), and how to sign a POST without a body.
 - No changes to the MCP server configuration.
+
+## 1.5.0 - 2026-12-21
+
+- `sigrex-agents`: teams of agents (how they talk, wake each other and trade
+  together), Bot Webhooks that share an agent's live trades, closing a
+  position and cancelling a stop order by hand, requests to change the user's
+  own strategies or send to their Data Webhooks, and the Approve and Decline
+  buttons in notifications. More of them need the user's approval first.
+- `sigrex-agents`: teammates an agent creates itself, and what stopping,
+  deleting or taking one out of the team means for them.
+- `sigrex-agents`: limit orders with a stop-loss, take-profit or trailing stop,
+  how to read and cancel them, and the plan's number of them.
+- `references/mandate.md`: `access`, `autonomy.strategies` and `autonomy.team`.
+- `sigrex-agents`, `sigrex-social`: publishing an agent's playbook, and the MCP
+  tools that read public ones.
+- `sigrex-api-mcp`: the 14 new agent routes and their bodies, and the new
+  `client.agents` methods (`@sigrex/client` 4.3.0 or newer).
+- `sigrex-llm-trading`: the `web_search` tool.
+- No changes to the MCP server configuration.
