@@ -157,3 +157,16 @@
   `client.agents` methods (`@sigrex/client` 4.3.0 or newer).
 - `sigrex-llm-trading`: the `web_search` tool.
 - No changes to the MCP server configuration.
+
+## 1.5.1 - 2026-12-23
+
+- `sigrex-agents`, `sigrex`, `sigrex-webhooks`, `sigrex-reactions`: the
+  descriptions name Sigrex in every trigger, so an agent loads these skills
+  only for work on Sigrex.
+- No changes to the MCP server configuration.
+
+## 1.5.2 - 2026-12-23
+
+- The version in `plugin.json`, `openclaw.plugin.json` and `package.json`
+  matches the release again (1.5.1 still said 1.5.0).
+- No changes to the skills or the MCP server configuration.
