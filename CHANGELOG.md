@@ -170,3 +170,15 @@
 - The version in `plugin.json`, `openclaw.plugin.json` and `package.json`
   matches the release again (1.5.1 still said 1.5.0).
 - No changes to the skills or the MCP server configuration.
+
+## 1.6.0 - 2026-12-24
+
+- `sigrex-agents`: agents can ask several questions at once, with options to
+  choose from. How to read them, show them to the user and send the answers.
+  Your agent never answers them for you.
+- `sigrex`, `sigrex-strategy-flows`: the steps to set up an agent read these
+  questions.
+- `sigrex-api-mcp`: the 3 new agent routes and their body, older orders with
+  `before` and `limit`, and the new `client.agents` methods (`@sigrex/client`
+  4.4.0 or newer).
+- No changes to the MCP server configuration.

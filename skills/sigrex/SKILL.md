@@ -191,8 +191,10 @@ symbol matches the signal symbol. The full execution checklist is in
 ### Set up an agent that trades on its own
 1. Load `sigrex-agents` for the mandate, the approvals and the safety rules.
 2. Create it with `post_agents`, then send the user's rules in their own words
-   with `post_agents_id_messages`. Poll `get_agents_id_run` for the reply and
-   pass its questions to the user.
+   with `post_agents_id_messages`. Poll `get_agents_id_run` until it is done,
+   then read the reply and `get_agents_id_questions`. Show the user every
+   question and send their answers, never your own, with
+   `post_agents_id_questions_questionId_answer`.
 3. Read the mandate with `get_agents_id` and show it, with every limit that is
    off. Keep it on `paper` first.
 4. After approval, start it with `post_agents_id_start` and the
