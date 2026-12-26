@@ -182,3 +182,13 @@
   `before` and `limit`, and the new `client.agents` methods (`@sigrex/client`
   4.4.0 or newer).
 - No changes to the MCP server configuration.
+
+## 1.7.0 - 2026-12-26
+
+- `sigrex-agents`: `paperSignals`, off by default, sends an agent's paper
+  trades to its Bot Webhooks too. The bots there trade real money on them, so
+  your agent asks you before it turns this on. `sigrex` has the same rule.
+- `sigrex-agents`: how to read the signals an agent sent (source `agent`).
+- `sigrex-api-mcp`: the new field in `PUT /agents/{id}` (`@sigrex/client`
+  4.5.0 or newer has its type).
+- No changes to the MCP server configuration.

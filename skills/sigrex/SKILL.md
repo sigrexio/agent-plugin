@@ -108,8 +108,8 @@ symbol matches the signal symbol. The full execution checklist is in
    execution. Say which one you are doing.
 2. **Confirm before any action that changes money or data.** Ask for explicit
    approval before you: activate a strategy, session, reaction or bot; start an
-   agent, approve its orders, accept its changes or code, or give its mandate
-   more freedom; send a
+   agent, approve its orders, accept its changes or code, give its mandate
+   more freedom, or send its paper trades to Bot Webhooks; send a
    signal (`send_bot_hook_order_message`); change bot amounts or sizing;
    delete anything; share a webhook or make a strategy public; or reset
    stored state. Show exactly what will change first.
