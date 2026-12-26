@@ -192,3 +192,13 @@
 - `sigrex-api-mcp`: the new field in `PUT /agents/{id}` (`@sigrex/client`
   4.5.0 or newer has its type).
 - No changes to the MCP server configuration.
+
+## 1.7.1 - 2026-12-26
+
+- `sigrex-llm-trading`: two new LLM providers, Together AI (`24`) and
+  Fireworks AI (`25`).
+- `sigrex-llm-trading`: what deleting an LLM key does to the agents that use
+  it: they switch to their fallback LLM, or stop without one.
+- `sigrex-overview`: the Terminal is available, in the dashboard only, and the
+  list of restricted regions is complete again.
+- No changes to the MCP server configuration.
