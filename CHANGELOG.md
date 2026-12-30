@@ -202,3 +202,13 @@
 - `sigrex-overview`: the Terminal is available, in the dashboard only, and the
   list of restricted regions is complete again.
 - No changes to the MCP server configuration.
+
+## 1.7.2 - 2026-12-30
+
+- `sigrex-code-strategies`, `sigrex-llm-trading`, `sigrex-overview`: live
+  prices come from 8 exchanges, now also MEXC, Aster and Lighter.
+- `$.getExchangeRate()`, `get_symbol_price` and `{{price:...:spot:...}}` give
+  the spot price, or the futures price when there is no spot price.
+  `{{price:...:futures:...}}` gives the futures price.
+- `sigrex-cex-bots`: how to write Kraken futures symbols (`SOLUSD`, `XBTUSD`).
+- No changes to the MCP server configuration.
