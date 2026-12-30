@@ -212,6 +212,8 @@
   `{{price:...:futures:...}}` gives the futures price.
 - `sigrex-code-strategies`: `$.getExchangeRate()` takes `$.Service.SPOT` or
   `$.Service.FUTURES` as an optional third argument, for only that price.
+- `sigrex-llm-trading`: the model can ask `get_symbol_price` for the spot or
+  the futures price, and then gets only that price.
 - `$.Price` is no longer deprecated.
 - `sigrex-cex-bots`: how to write Kraken futures symbols (`SOLUSD`, `XBTUSD`).
 - No changes to the MCP server configuration.
