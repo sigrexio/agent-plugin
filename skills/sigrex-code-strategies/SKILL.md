@@ -53,7 +53,7 @@ Code Strategy (`POST /api/v2/strategy/code`, same body for `PUT /{id}`):
 | `send_signal` | no | `true` enables `$.Strategy.action` and signal fields |
 | `webhook_id` | if `send_signal` | Bot Webhook that receives the signals |
 | `symbol` | if `send_signal` | Signal symbol(s), comma separated: `"BTCUSDT"` or `"BTCUSDT,ETHUSDT"`; must equal the bot symbol(s) |
-| `use_price` | no | `true` injects `$.Price` (deprecated) and gives `roi()` a current price |
+| `use_price` | no | `true` injects `$.Price` and gives `roi()` a current price |
 | `exchange_id` | if `use_price` | Catalog exchange with `hasExchangeRate: true` |
 | `price_symbol` | if `use_price` | Symbol for `$.Price`, e.g. `BTCUSDT` |
 
@@ -96,8 +96,8 @@ Full reference: `references/runtime-api.md`.
 | `$.Strategy.roi(pct?, open?, current?)` | ROI vs last trigger price; pass prices explicitly when `use_price` is off. Negative for a profitable short |
 | `await $.Strategy.stop(notify?)` | Set self `INACTIVE` for future runs; follow with `return` |
 | `await $.Storage.get()` / `set(obj)` | Persistent JSON, 24 KB (`$.Storage.byteLimit` = 24576); `get()` is `null` when empty; `set` overwrites |
-| `await $.getExchangeRate($.Exchange.BINANCE, "btcusdt")` | Live spot price (futures price if the exchange has no spot price for it) or `null`; exchanges: `BINANCE`, `GATEIO`, `BITGET`, `HYPERLIQUID`, `KRAKEN`, `MEXC`, `ASTER`, `LIGHTER` |
-| `$.Price.{symbol, price, exchange, service}` | Deprecated; only with `use_price` |
+| `await $.getExchangeRate($.Exchange.BINANCE, "btcusdt", $.Service.FUTURES)` | Live price or `null`. Optional third argument: `$.Service.SPOT` or `$.Service.FUTURES` gives only that price; without it, the spot price (futures price if the exchange has no spot price for it). Exchanges: `BINANCE`, `GATEIO`, `BITGET`, `HYPERLIQUID`, `KRAKEN`, `MEXC`, `ASTER`, `LIGHTER` |
+| `$.Price.{symbol, price, exchange, service}` | Price of `price_symbol`; only with `use_price` |
 | `$.Env.NAME` | User environment variables (strings) |
 | `await $.Http.get(url, params?, headers?)` (+ `post`, `put`, `delete`) | Returns `{status, text, cache}`; 1750 ms timeout; 5 s cache; POST/PUT default to JSON |
 | `await $.Http.generateSignature(payload, secret, "HMAC"\|"ML-DSA")` | Sign requests (e.g. Sigrex API) |
@@ -163,7 +163,7 @@ those values from arrays or compute the indicator by hand.
 included) for every word in the list above, plus case variants and
 camelCase prefixes. Also confirm that only one `$.Strategy.action` can run
 per execution, every `$` call that returns a promise is awaited,
-`$.Price` is not used, and the code follows the Code Rules below.
+and the code follows the Code Rules below.
 
 ## Code Rules (checked on save)
 
